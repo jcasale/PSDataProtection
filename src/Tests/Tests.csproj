@@ -4,7 +4,7 @@
     <TargetFramework>net462</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>preview</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <AnalysisLevel>preview-all</AnalysisLevel>
     <MSTestAnalysisMode>all</MSTestAnalysisMode>
     <IsPackable>false</IsPackable>
