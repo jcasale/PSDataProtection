@@ -89,9 +89,6 @@ jobs:
       - name: Publish project
         run: dotnet.exe publish .\src\PSDataProtection\PSDataProtection.csproj --configuration Release --output .\publish
 
-      - name: Prepare release
-        run: Remove-Item ./publish/* -Include *.pdb,*.xml -ErrorAction Stop
-
       - name: Build installer
         run: |
           wix.exe `
@@ -101,12 +98,13 @@ jobs:
             -d ProductSource="$(Resolve-Path .\publish)" `
             -d HelpSource="$(Resolve-Path .\docs-maml\PSDataProtection)" `
             -d ProductVersion="${{ steps.version.outputs.productVersion }}" `
-            -d ProductVersionFull="${{ steps.version.outputs.version }}" `
+            -d ProductTag="${{ steps.version.outputs.version }}" `
+            -d ModuleVersion="${{ steps.version.outputs.moduleVersion }}" `
             -ext WixToolset.UI.wixext `
             -out ps-data-protection.msi
 
       - name: Validate installer
-        run: wix.exe msi validate ps-data-protection.msi
+        run: wix.exe msi validate -sice ICE61 ps-data-protection.msi
 
       - name: Upload msi artifacts
         uses: actions/upload-artifact@v7
@@ -140,6 +138,23 @@ jobs:
 
       - name: Publish release
         if: github.ref_type == 'tag'
-        run: gh.exe release create ${{ steps.version.outputs.version }} --title ${{ steps.version.outputs.version }} --notes 'PowerShell data protection module.' ps-data-protection.msi
+        run: |
+          $arguments = @(
+              'release',
+              'create',
+              '${{ steps.version.outputs.version }}',
+              '--title',
+              '${{ steps.version.outputs.version }}',
+              '--notes',
+              'PowerShell data protection module.',
+              'ps-data-protection.msi'
+          )
+
+          if ('${{ steps.version.outputs.version }}' -like '*-*')
+          {
+              $arguments += '--prerelease'
+          }
+
+          & gh.exe @arguments
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

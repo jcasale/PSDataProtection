@@ -4,8 +4,8 @@
     <TargetFramework>net462</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>PSDataProtection</AssemblyName>
-    <LangVersion>preview</LangVersion>
-    <AnalysisLevel>preview-All</AnalysisLevel>
+    <LangVersion>14.0</LangVersion>
+    <AnalysisLevel>preview-all</AnalysisLevel>
     <NoWarn>CA1031</NoWarn>
   </PropertyGroup>
 
