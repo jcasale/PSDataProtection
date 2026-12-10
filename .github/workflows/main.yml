@@ -38,28 +38,13 @@ jobs:
           $path = '.\PSDataProtection\PSDataProtection.csproj'
           dotnet build $path -tl:off -p:MinVerVerbosity=detailed
 
-          $properties = dotnet msbuild $path -target:CustomizeVersion -getProperty:MinVerVersion,MinVerMajor,MinVerMinor,MinVerPatch,ProductVersion,ModuleVersion |
+          $properties = dotnet msbuild $path -target:CustomizeVersion -getProperty:MinVerVersion,ProductVersion,ModuleVersion |
             ConvertFrom-Json |
             Select-Object -ExpandProperty Properties
 
           if ([string]::IsNullOrWhiteSpace($properties.MinVerVersion))
           {
               throw 'Failed to parse the MinVerVersion property.'
-          }
-
-          if ([string]::IsNullOrWhiteSpace($properties.MinVerMajor))
-          {
-              throw 'Failed to parse the MinVerMajor property.'
-          }
-
-          if ([string]::IsNullOrWhiteSpace($properties.MinVerMinor))
-          {
-              throw 'Failed to parse the MinVerMinor property.'
-          }
-
-          if ([string]::IsNullOrWhiteSpace($properties.MinVerPatch))
-          {
-              throw 'Failed to parse the MinVerPatch property.'
           }
 
           if ([string]::IsNullOrWhiteSpace($properties.ProductVersion))
@@ -74,9 +59,6 @@ jobs:
 
           @(
               ('version={0}' -f $properties.MinVerVersion)
-              ('major={0}' -f $properties.MinVerMajor)
-              ('minor={0}' -f $properties.MinVerMinor)
-              ('patch={0}' -f $properties.MinVerPatch)
               ('productVersion={0}' -f $properties.ProductVersion)
               ('moduleVersion={0}' -f $properties.ModuleVersion)
           ) |Tee-Object -FilePath $env:GITHUB_OUTPUT -Append
