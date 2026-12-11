@@ -39,22 +39,20 @@
       <Version>$(MinVerVersion)</Version>
       <AssemblyVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).$(_Revision)</AssemblyVersion>
       <FileVersion>$(AssemblyVersion)</FileVersion>
-      <ModuleVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch)</ModuleVersion>
-      <ProductVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch)</ProductVersion>
-      <ModuleVersion Condition="'$(_Revision)' != '0'">$(AssemblyVersion)</ModuleVersion>
-      <ProductVersion Condition="'$(_Revision)' != '0'">$(AssemblyVersion)</ProductVersion>
+      <ModuleVersion>$(AssemblyVersion)</ModuleVersion>
+      <ProductVersion>$(AssemblyVersion)</ProductVersion>
     </PropertyGroup>
   </Target>
 
   <PropertyGroup>
-    <ModuleManifestName>PSDataProtection.psd1</ModuleManifestName>
+    <_ModuleManifestName>PSDataProtection.psd1</_ModuleManifestName>
   </PropertyGroup>
 
   <Target Name="CreateModuleManifest" DependsOnTargets="CustomizeVersion" BeforeTargets="BeforeBuild;AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
     <PropertyGroup>
       <!-- IntermediateOutputPath is only finalized after the project body is evaluated, so resolve it here. -->
-      <ModuleManifestPath>$(IntermediateOutputPath)$(ModuleManifestName)</ModuleManifestPath>
-      <ModuleManifestContent>
+      <_ModuleManifestPath>$(IntermediateOutputPath)$(_ModuleManifestName)</_ModuleManifestPath>
+      <_ModuleManifestContent>
 @{
   RootModule = 'PSDataProtection.dll'
   ModuleVersion = '$(ModuleVersion)'
@@ -69,18 +67,18 @@
   AliasesToExport = @()
   PrivateData = @{ PSData = @{} }
 }
-      </ModuleManifestContent>
+      </_ModuleManifestContent>
     </PropertyGroup>
-    <Message Text="Writing PowerShell module manifest to $(ModuleManifestPath)." Importance="high" />
-    <WriteLinesToFile File="$(ModuleManifestPath)" Overwrite="true" WriteOnlyWhenDifferent="true" Lines="$(ModuleManifestContent)" />
+    <Message Text="Writing PowerShell module manifest to $(_ModuleManifestPath)." Importance="high" />
+    <WriteLinesToFile File="$(_ModuleManifestPath)" Overwrite="true" WriteOnlyWhenDifferent="true" Lines="$(_ModuleManifestContent)" />
     <ItemGroup>
-      <FileWrites Include="$(ModuleManifestPath)" />
+      <FileWrites Include="$(_ModuleManifestPath)" />
     </ItemGroup>
   </Target>
 
   <Target Name="IncludeModuleManifest" AfterTargets="CreateModuleManifest" BeforeTargets="BeforeBuild;AssignTargetPaths">
     <ItemGroup>
-      <None Include="$(ModuleManifestPath)" Link="$(ModuleManifestName)" CopyToOutputDirectory="PreserveNewest" />
+      <None Include="$(_ModuleManifestPath)" Link="$(_ModuleManifestName)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 
