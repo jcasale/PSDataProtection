@@ -1,4 +1,4 @@
-namespace Tests;
+namespace PSDataProtection.Tests;
 
 using System;
 using System.Runtime.InteropServices;

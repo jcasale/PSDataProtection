@@ -4,6 +4,8 @@
     <TargetFramework>net462</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PSDataProtection.Tests</AssemblyName>
+    <RootNamespace>PSDataProtection.Tests</RootNamespace>
     <LangVersion>14.0</LangVersion>
     <AnalysisLevel>preview-all</AnalysisLevel>
     <MSTestAnalysisMode>all</MSTestAnalysisMode>
@@ -18,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PSDataProtection\PSDataProtection.csproj" />
+    <ProjectReference Include="..\..\src\PSDataProtection\PSDataProtection.csproj" />
   </ItemGroup>
 
 </Project>
