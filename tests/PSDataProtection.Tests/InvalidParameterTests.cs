@@ -1,13 +1,11 @@
-namespace Tests;
+namespace PSDataProtection.Tests;
 
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 using System.Security.Cryptography;
 
-using PSDataProtection;
-
 [TestClass]
-public class ParameterTests
+public class InvalidParameterTests
 {
     [TestMethod]
     public void NewDataProtectionSecretWithEmptySecureStringShouldThrow()

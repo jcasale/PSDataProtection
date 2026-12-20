@@ -1,14 +1,12 @@
-namespace Tests;
+namespace PSDataProtection.Tests;
 
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 using System.Security;
 using System.Security.Cryptography;
 
-using PSDataProtection;
-
 [TestClass]
-public class IntegrationTests
+public class RoundTripTests
 {
     public static IEnumerable<(string Data, DataProtectionScope Scope)> NewDataProtectionSecretArguments() =>
     [
